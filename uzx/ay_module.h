@@ -28,6 +28,11 @@ namespace UzxAY
     std::string Format;                     // zxtune's format name, e.g. "Pro Tracker v3.x"
     std::string Title;                      // UTF-8, empty when the module stores none;
                                             // Turbo Sound chips' titles as "first/second" if they differ
+    std::string Author;                     // the same way, and the rest of what the module says of itself:
+    std::string Program;                    // the tracker that made it, e.g. "Pro Tracker v3.5"
+    std::string Date;
+    std::string Comment;
+    std::string Platform;                   // e.g. "ZX Spectrum"
     std::string NoteTable;                  // zxtune's frequency table name, e.g. "ProTracker3.4_ASM"; joined like Title
     double FrameRate = 50;                  // frames per second
     double ChipClock = 0;                   // Hz; 0 when the module doesn't store it (only Vortex Tracker text does)

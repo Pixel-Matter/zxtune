@@ -195,21 +195,38 @@ namespace UzxAY
     }
 
     // zxtune's rule for the strings of a Turbo Sound tune's chips: "first/second" if they differ.
+    // A chip that states none adds nothing.
     void Join(std::string& joined, const std::string& value, bool first)
     {
       if (first)
       {
         joined = value;
       }
-      else if (joined != value)
+      else if (!value.empty() && joined != value)
       {
-        joined += '/' + value;
+        joined += joined.empty() ? value : '/' + value;
       }
+    }
+
+    // A PT3 saved by Vortex Tracker says "Vortex Tracker II 1.0 module: <title>", and zxtune keeps the colon
+    std::string WithoutColon(std::string program)
+    {
+      while (!program.empty() && (program.back() == ':' || program.back() == ' '))
+      {
+        program.pop_back();
+      }
+      return program;
     }
 
     void ReadText(Tune& tune, const Parameters::Accessor& properties, bool first)
     {
-      Join(tune.Title, Strings::ToAutoUtf8(FindText(properties, Module::ATTR_TITLE)), first);  // Vortex text keeps CP1251/866
+      // Vortex text keeps CP1251/866
+      Join(tune.Title, Strings::ToAutoUtf8(FindText(properties, Module::ATTR_TITLE)), first);
+      Join(tune.Author, Strings::ToAutoUtf8(FindText(properties, Module::ATTR_AUTHOR)), first);
+      Join(tune.Program, WithoutColon(Strings::ToAutoUtf8(FindText(properties, Module::ATTR_PROGRAM))), first);
+      Join(tune.Date, Strings::ToAutoUtf8(FindText(properties, Module::ATTR_DATE)), first);
+      Join(tune.Comment, Strings::ToAutoUtf8(FindText(properties, Module::ATTR_COMMENT)), first);
+      Join(tune.Platform, FindText(properties, Module::ATTR_PLATFORM), first);
       Join(tune.NoteTable, FindText(properties, Parameters::ZXTune::Core::AYM::Table::Key), first);
     }
 
